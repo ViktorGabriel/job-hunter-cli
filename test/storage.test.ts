@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -97,6 +97,15 @@ describe('JobRepository em arquivo', () => {
 
   afterEach(() => {
     rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('explica o problema quando o banco não pode ser aberto', () => {
+    // Um arquivo comum no lugar do diretório pai torna o caminho inválido.
+    const blocker = join(dir, 'arquivo');
+    writeFileSync(blocker, '');
+    expect(() => JobRepository.open(join(blocker, 'jobs.db'))).toThrow(
+      /Não foi possível abrir o banco de histórico em .* permissão de escrita/,
+    );
   });
 
   it('cria o diretório e persiste entre aberturas', () => {

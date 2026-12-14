@@ -101,9 +101,19 @@ export class JobRepository {
 
   /** Abre (ou cria) o banco. Use `:memory:` para um banco temporário. */
   static open(path: string): JobRepository {
-    if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
-    const db = new Database(path);
-    if (path !== ':memory:') db.pragma('journal_mode = WAL');
+    let db: Db;
+    try {
+      if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
+      db = new Database(path);
+      if (path !== ':memory:') db.pragma('journal_mode = WAL');
+    } catch (error: unknown) {
+      const reason = error instanceof Error ? error.message : String(error);
+      throw new Error(
+        `Não foi possível abrir o banco de histórico em "${path}" (${reason}). ` +
+          'Verifique se o diretório existe e tem permissão de escrita.',
+        { cause: error },
+      );
+    }
     db.pragma('foreign_keys = ON');
     return new JobRepository(db);
   }
