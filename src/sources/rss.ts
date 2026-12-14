@@ -69,7 +69,7 @@ export function createRssSource(config: RssSourceConfig): JobSource {
       };
       return collectSettled(
         config.feeds.map((feed) => () => fetchFeed(feed)),
-        (index) => `${config.name} (${config.feeds[index] ?? '?'})`,
+        (index) => `${config.name} (${config.feeds[index]?.split('/').pop() ?? '?'})`,
         context.warn,
       );
     },

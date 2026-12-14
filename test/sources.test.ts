@@ -101,9 +101,19 @@ describe('Remotive', () => {
     expect(warn).toHaveBeenCalledWith('Remotive (data): timeout');
   });
 
-  it('lança erro quando todas as requisições falham', async () => {
+  it('lança um único erro (sem avisos duplicados) quando todas as requisições falham', async () => {
+    const warn = vi.fn();
     const http = createMockHttp({ 'https://remotive.com': new Error('offline') });
-    await expect(createRemotiveSource().fetchJobs(context(http))).rejects.toThrow(/offline/);
+    await expect(createRemotiveSource().fetchJobs(context(http, { warn }))).rejects.toThrow(/^offline$/);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('agrega mensagens distintas quando todas falham por motivos diferentes', async () => {
+    const http = createMockHttp({
+      'https://remotive.com/api/remote-jobs?category=software-dev': new Error('A'),
+      'https://remotive.com/api/remote-jobs?category=data': new Error('B'),
+    });
+    await expect(createRemotiveSource().fetchJobs(context(http))).rejects.toThrow(/^A; B$/);
   });
 });
 

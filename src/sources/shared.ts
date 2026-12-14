@@ -55,14 +55,17 @@ export async function collectSettled<T>(
     if (result.status === 'fulfilled') {
       items.push(...result.value);
     } else {
-      const message = `${labelFor(index)}: ${describeError(result.reason)}`;
-      errors.push(message);
-      warn?.(message);
+      errors.push(`${labelFor(index)}: ${describeError(result.reason)}`);
     }
   });
 
+  // Falha total: um único erro agregado (sem avisos duplicados).
   if (errors.length > 0 && errors.length === results.length) {
-    throw new Error(errors.join('; '));
+    // As mensagens de HttpError/rede já indicam a URL; basta juntá-las sem repetição.
+    const unique = [...new Set(results.map((r) => (r.status === 'rejected' ? describeError(r.reason) : '')))];
+    throw new Error(unique.join('; '));
   }
+  // Falha parcial: avisa e segue com o que foi coletado.
+  errors.forEach((message) => warn?.(message));
   return items;
 }

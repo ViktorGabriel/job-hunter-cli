@@ -63,6 +63,7 @@ describe('createHttpClient', () => {
     const error = await client({ retries: 3 }).getText(`${baseUrl}/forbidden`).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(HttpError);
     expect((error as HttpError).status).toBe(403);
+    expect((error as HttpError).message).toMatch(/^HTTP 403 em 127\.0\.0\.1:\d+\/forbidden$/);
     expect(hits.get('/forbidden')).toBe(1);
   });
 
@@ -70,7 +71,29 @@ describe('createHttpClient', () => {
     handlers.set('/slow', (_req, res) => {
       setTimeout(() => res.writeHead(200).end('{}'), 500);
     });
-    await expect(client({ timeoutMs: 50, retries: 0 }).getJson(`${baseUrl}/slow`)).rejects.toThrow();
+    await expect(client({ timeoutMs: 50, retries: 0 }).getJson(`${baseUrl}/slow`)).rejects.toThrow(
+      /Tempo esgotado \(50 ms\) em 127\.0\.0\.1:\d+\/slow/,
+    );
+  });
+
+  it('traduz falhas de conexão em mensagens claras', async () => {
+    // Abre e fecha um servidor para obter uma porta livre (conexão recusada).
+    const closed = createServer();
+    await new Promise<void>((resolve) => closed.listen(0, '127.0.0.1', resolve));
+    const { port } = closed.address() as AddressInfo;
+    await new Promise<void>((resolve) => closed.close(() => resolve()));
+
+    await expect(client({ retries: 0 }).getText(`http://127.0.0.1:${port}/x`)).rejects.toThrow(
+      new RegExp(`^Falha de conexão com 127\\.0\\.0\\.1:${port}/x \\(ECONNREFUSED\\)$`),
+    );
+  });
+
+  it('não tenta novamente após cancelamento pelo usuário', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    await expect(client({ retries: 3 }).getText(`${baseUrl}/text`, { signal: controller.signal })).rejects.toThrow(
+      /cancelada/,
+    );
   });
 
   it('rejeita JSON inválido com mensagem clara', async () => {

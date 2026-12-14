@@ -2,14 +2,43 @@ import { EnvHttpProxyAgent, fetch, type Dispatcher } from 'undici';
 import { DEFAULT_TIMEOUT_MS, USER_AGENT } from './config.js';
 import type { HttpClient, RequestOptions } from './types.js';
 
+/** Versão curta da URL para mensagens (sem query string). */
+export function shortUrl(url: string): string {
+  try {
+    const { host, pathname } = new URL(url);
+    return `${host}${pathname === '/' ? '' : pathname}`;
+  } catch {
+    return url;
+  }
+}
+
 export class HttpError extends Error {
   constructor(
     readonly status: number,
     readonly url: string,
   ) {
-    super(`HTTP ${status} ao acessar ${url}`);
+    super(`HTTP ${status} em ${shortUrl(url)}`);
     this.name = 'HttpError';
   }
+}
+
+/** Traduz erros de rede/timeout do undici em mensagens claras. */
+function networkError(error: unknown, url: string, timeoutMs: number): Error {
+  const target = shortUrl(url);
+  if (error instanceof Error && error.name === 'TimeoutError') {
+    return new Error(`Tempo esgotado (${timeoutMs} ms) em ${target}`, { cause: error });
+  }
+  if (error instanceof Error && error.name === 'AbortError') {
+    return new Error(`Requisição cancelada: ${target}`, { cause: error });
+  }
+  const cause = error instanceof Error ? error.cause : undefined;
+  const detail =
+    cause instanceof Error
+      ? ('code' in cause && typeof cause.code === 'string' ? cause.code : cause.message)
+      : error instanceof Error && error.message !== 'fetch failed'
+        ? error.message
+        : '';
+  return new Error(`Falha de conexão com ${target}${detail ? ` (${detail})` : ''}`, { cause: error });
 }
 
 export interface HttpClientOptions {
@@ -54,7 +83,7 @@ export function createHttpClient(options: HttpClientOptions = {}): HttpClient {
         lastError = new HttpError(response.status, url);
         if (!isRetryableStatus(response.status)) break;
       } catch (error: unknown) {
-        lastError = error;
+        lastError = networkError(error, url, timeoutMs);
         if (requestOptions.signal?.aborted) break;
       }
     }
@@ -68,7 +97,7 @@ export function createHttpClient(options: HttpClientOptions = {}): HttpClient {
       try {
         return JSON.parse(body) as unknown;
       } catch {
-        throw new Error(`Resposta inválida (JSON esperado) de ${url}`);
+        throw new Error(`Resposta inválida (JSON esperado) de ${shortUrl(url)}`);
       }
     },
     getText(url, requestOptions = {}) {
