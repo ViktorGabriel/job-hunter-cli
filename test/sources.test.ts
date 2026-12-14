@@ -151,6 +151,8 @@ describe('GitHub (repositórios de vagas)', () => {
     expect(extractCompany('Data Intern @ Globex')).toBe('Globex');
     expect(extractCompany('Estágio em Desenvolvimento')).toBe('');
     expect(extractCompany('Estágio Frontend')).toBe('');
+    expect(extractCompany('Estágio Dev em Belo Horizonte')).toBe('');
+    expect(extractCompany('Estágio Backend no Remoto')).toBe('');
   });
 });
 

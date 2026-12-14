@@ -31,10 +31,10 @@ export function extractCompany(title: string): string {
   const clean = title.replace(/\[[^\]]*\]/g, '').trim();
   const match = /\s(?:na|no|@|at|em)\s+([^@|()]+?)\s*$/i.exec(clean);
   const candidate = match?.[1]?.trim() ?? '';
-  // Evita confundir "Estágio em Desenvolvimento" com nome de empresa.
-  if (!candidate || /^(desenvolvimento|dados|engenharia|software|ti|tecnologia)\b/i.test(candidate)) {
-    return '';
-  }
+  // Evita confundir área ("em Desenvolvimento") ou local ("em Belo Horizonte") com empresa.
+  const notACompany =
+    /^(desenvolvimento|dados|engenharia|software|ti|tecnologia|remoto|home ?office|h[ií]brido|belo horizonte|bh|mg|s[aã]o paulo|sp|rio de janeiro|rj)\b/i;
+  if (!candidate || notACompany.test(candidate)) return '';
   return candidate;
 }
 
