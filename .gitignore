@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+output/*
+!output/.gitkeep
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.DS_Store
+npm-debug.log*

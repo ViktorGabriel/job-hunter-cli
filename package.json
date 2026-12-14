@@ -1,0 +1,61 @@
+{
+  "name": "job-hunter-cli",
+  "version": "1.0.0",
+  "description": "CLI para buscar vagas de estágio em Desenvolvimento, Engenharia de Software e Dados (remoto ou Belo Horizonte/MG).",
+  "type": "module",
+  "bin": {
+    "job-hunter": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prebuild": "npm run clean",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "vagas",
+    "estagio",
+    "internship",
+    "jobs",
+    "cli",
+    "scraper"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ViktorGabriel/job-hunter-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ViktorGabriel/job-hunter-cli/issues"
+  },
+  "homepage": "https://github.com/ViktorGabriel/job-hunter-cli#readme",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cheerio": "^1.2.0",
+    "commander": "^15.1.0",
+    "picocolors": "^1.1.1",
+    "undici": "^8.14.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
