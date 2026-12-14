@@ -1,0 +1,49 @@
+{
+  "0-legal-notice": "This API is documented...",
+  "job-count": 3,
+  "jobs": [
+    {
+      "id": 1901,
+      "url": "https://remotive.com/remote-jobs/software-dev/software-engineering-intern-1901",
+      "title": "Software Engineering Intern",
+      "company_name": "Remote Inc",
+      "company_logo": "",
+      "category": "Software Development",
+      "tags": [
+        "python",
+        "django"
+      ],
+      "job_type": "internship",
+      "publication_date": "2026-12-14T07:00:00",
+      "candidate_required_location": "Worldwide",
+      "salary": "",
+      "description": "<p>Join us as an <strong>intern</strong>.</p>"
+    },
+    {
+      "id": 1902,
+      "url": "https://remotive.com/remote-jobs/software-dev/junior-dev-1902",
+      "title": "Junior Developer",
+      "company_name": "Other",
+      "company_logo": "",
+      "category": "Software Development",
+      "tags": [],
+      "job_type": "full_time",
+      "publication_date": "2026-12-14T06:00:00",
+      "candidate_required_location": "Brazil",
+      "salary": "",
+      "description": ""
+    },
+    {
+      "id": 1903,
+      "url": "https://remotive.com/remote-jobs/software-dev/bad-date",
+      "title": "Bad date",
+      "company_name": "X",
+      "category": "Software Development",
+      "tags": [],
+      "job_type": "internship",
+      "publication_date": "not-a-date",
+      "candidate_required_location": "",
+      "description": ""
+    }
+  ]
+}

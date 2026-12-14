@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>We Work Remotely: Programming Jobs</title>
+    <link>https://weworkremotely.com/categories/remote-programming-jobs</link>
+    <item>
+      <title>Globex: Software Engineering Intern</title>
+      <region>Anywhere in the World</region>
+      <category>Programming</category>
+      <type>Internship</type>
+      <description>&lt;p&gt;Great &lt;strong&gt;internship&lt;/strong&gt; for students.&lt;/p&gt;</description>
+      <pubDate>Mon, 14 Dec 2026 10:00:00 +0000</pubDate>
+      <guid>https://weworkremotely.com/remote-jobs/globex-software-engineering-intern</guid>
+      <link>https://weworkremotely.com/remote-jobs/globex-software-engineering-intern</link>
+    </item>
+    <item>
+      <title>Initech: Senior Rails Developer</title>
+      <region>USA Only</region>
+      <category>Programming</category>
+      <type>Full-Time</type>
+      <description>&lt;p&gt;Senior role&lt;/p&gt;</description>
+      <pubDate>Mon, 14 Dec 2026 04:00:00 +0000</pubDate>
+      <guid>https://weworkremotely.com/remote-jobs/initech-senior-rails-developer</guid>
+      <link>https://weworkremotely.com/remote-jobs/initech-senior-rails-developer</link>
+    </item>
+    <item>
+      <title>Sem data</title>
+      <link>https://weworkremotely.com/remote-jobs/sem-data</link>
+    </item>
+  </channel>
+</rss>

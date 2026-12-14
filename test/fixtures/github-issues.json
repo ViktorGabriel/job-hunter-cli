@@ -1,0 +1,44 @@
+[
+  {
+    "id": 111,
+    "number": 42,
+    "html_url": "https://github.com/frontendbr/vagas/issues/42",
+    "title": "[Remoto] Estágio Front-end na Empresa Legal",
+    "body": "## Descrição\n\nVaga de **estágio**.",
+    "created_at": "2026-12-14T08:00:00Z",
+    "labels": [
+      {
+        "name": "Estágio"
+      },
+      {
+        "name": "Remoto"
+      }
+    ],
+    "user": {
+      "login": "recruiter"
+    }
+  },
+  {
+    "id": 112,
+    "number": 43,
+    "html_url": "https://github.com/frontendbr/vagas/issues/43",
+    "title": "[BH] [Híbrido] Estágio em Desenvolvimento",
+    "body": null,
+    "created_at": "2026-12-14T02:00:00Z",
+    "labels": [
+      "CLT"
+    ]
+  },
+  {
+    "id": 113,
+    "number": 44,
+    "html_url": "https://github.com/frontendbr/vagas/pull/44",
+    "title": "Atualiza README",
+    "body": "",
+    "created_at": "2026-12-14T11:00:00Z",
+    "labels": [],
+    "pull_request": {
+      "url": "https://api.github.com/repos/frontendbr/vagas/pulls/44"
+    }
+  }
+]

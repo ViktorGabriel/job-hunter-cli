@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "slug": "werkstudent-software-engineering-berlin-123",
+      "company_name": "Tech GmbH",
+      "title": "Werkstudent Software Engineering (m/w/d)",
+      "description": "<p>Wir suchen <b>dich</b>!</p>",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/tech-gmbh/werkstudent-software-engineering-berlin-123",
+      "tags": [
+        "Software Development"
+      ],
+      "job_types": [
+        "Werkstudent"
+      ],
+      "location": "Berlin",
+      "created_at": 1797238800
+    },
+    {
+      "slug": "data-intern-remote-456",
+      "company_name": "DataCo",
+      "title": "Data Analyst Intern",
+      "description": "<p>Remote internship</p>",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/dataco/data-intern-remote-456",
+      "tags": [
+        "Data"
+      ],
+      "job_types": [
+        "Internship"
+      ],
+      "location": "Remote",
+      "created_at": 1797177600
+    },
+    {
+      "slug": "senior-backend-789",
+      "company_name": "Old Corp",
+      "title": "Senior Backend Engineer",
+      "description": "",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/oldcorp/senior-backend-789",
+      "tags": [],
+      "job_types": [
+        "full time"
+      ],
+      "location": "Munich",
+      "created_at": 1797141600
+    },
+    {
+      "slug": "broken",
+      "title": "Sem campos obrigatórios"
+    }
+  ],
+  "links": {
+    "next": "https://www.arbeitnow.com/api/job-board-api?page=2"
+  },
+  "meta": {
+    "current_page": 1
+  }
+}

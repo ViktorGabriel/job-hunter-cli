@@ -49,6 +49,8 @@ export interface FetchContext {
   /** Vagas anteriores a esta data podem ser descartadas pela fonte. */
   readonly since: Date;
   readonly signal?: AbortSignal;
+  /** Avisos não fatais (ex.: um dos feeds de uma fonte falhou). */
+  readonly warn?: (message: string) => void;
 }
 
 export interface JobSource {

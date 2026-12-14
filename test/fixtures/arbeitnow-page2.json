@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "slug": "intern-frontend-old",
+      "company_name": "Legacy",
+      "title": "Frontend Intern",
+      "description": "",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/legacy/intern-frontend-old",
+      "tags": [],
+      "job_types": [
+        "Internship"
+      ],
+      "location": "Remote",
+      "created_at": 1796529600
+    }
+  ],
+  "links": {
+    "next": "https://www.arbeitnow.com/api/job-board-api?page=3"
+  },
+  "meta": {
+    "current_page": 2
+  }
+}
