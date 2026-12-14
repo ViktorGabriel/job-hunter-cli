@@ -33,7 +33,8 @@ const AREA_PATTERNS: readonly RegExp[] = [
 const AREA_EXCLUDE_PATTERNS: readonly RegExp[] = [
   /\bdata entry\b/,
   /\b(sales|vendas|vendedor|comercial|marketing|financeiro|finance|contabil|accounting)\b/,
-  /\b(recursos humanos|human resources|rh|juridico|legal|recruit(er|ing)|recrutamento)\b/,
+  // Obs.: "legal" fica de fora de propósito — em português é adjetivo comum ("Empresa Legal").
+  /\b(recursos humanos|human resources|rh|juridico|direito|recruit(er|ing)|recrutamento)\b/,
   /\b(mecanica|mechanical|civil|eletrica|electrical|quimica|chemical|producao|ambiental)\b/,
 ];
 

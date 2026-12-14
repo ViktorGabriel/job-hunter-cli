@@ -58,6 +58,10 @@ describe('matchesArea', () => {
     },
   );
 
+  it('não confunde "legal" (adjetivo) com área jurídica', () => {
+    expect(matchesArea(makeJob({ title: '[Remoto] Estágio Front-end na Empresa Legal' }))).toBe(true);
+  });
+
   it('mantém vagas de software mesmo com termo ambíguo no título', () => {
     expect(matchesArea(makeJob({ title: 'Estágio Desenvolvimento de Software - Marketing Tech' }))).toBe(true);
   });
