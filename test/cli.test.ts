@@ -1,6 +1,7 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { buildProgram, main, type CliDeps } from '../src/cli/program.js';
 import { createAllSources } from '../src/sources/index.js';
@@ -46,7 +47,9 @@ describe('CLI', () => {
   const run = (...args: string[]) => main(['node', 'job-hunter', ...args], deps);
   const db = () => join(dir, 'jobs.db');
   const output = () => join(dir, 'output');
-  const stdoutText = () => out.join('');
+  // Sem códigos ANSI: no CI o picocolors ativa cores (CI=true).
+  const stdoutText = () => stripVTControlCharacters(out.join(''));
+  const stderrText = () => stripVTControlCharacters(err.join(''));
 
   it('search (comando padrão) coleta todas as fontes e gera relatórios', async () => {
     const code = await run('--db', db(), '--output', output());
@@ -124,7 +127,7 @@ describe('CLI', () => {
     deps = { ...deps, createHttp: () => createMockHttp({ 'https://': new Error('offline') }) };
     const code = await run('--db', db(), '-o', output(), '-f', 'md');
     expect(code).toBe(1);
-    expect(err.join('')).toContain('Todas as fontes falharam');
+    expect(stderrText()).toContain('Todas as fontes falharam');
   });
 
   it('usa variáveis de ambiente como padrão', async () => {
@@ -161,6 +164,6 @@ describe('CLI', () => {
     const program = buildProgram(deps).exitOverride();
     for (const command of program.commands) command.exitOverride();
     await expect(program.parseAsync(['node', 'job-hunter', 'search', ...args])).rejects.toThrow();
-    expect(err.join('')).toContain(message);
+    expect(stderrText()).toContain(message);
   });
 });
