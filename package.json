@@ -1,6 +1,7 @@
 {
   "name": "job-hunter-cli",
   "version": "1.0.0",
+  "private": true,
   "description": "CLI para buscar vagas de estágio em Desenvolvimento, Engenharia de Software e Dados (remoto ou Belo Horizonte/MG).",
   "type": "module",
   "bin": {
@@ -33,7 +34,7 @@
     "cli",
     "scraper"
   ],
-  "license": "MIT",
+  "license": "UNLICENSED",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ViktorGabriel/job-hunter-cli.git"
