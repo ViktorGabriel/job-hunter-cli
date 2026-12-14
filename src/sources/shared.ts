@@ -1,4 +1,4 @@
-import { DESCRIPTION_MAX_LENGTH } from '../config.js';
+import { DESCRIPTION_MAX_LENGTH, UNKNOWN_COMPANY } from '../config.js';
 import type { Job, SourceId } from '../types.js';
 import { htmlToText, truncate } from '../utils/text.js';
 
@@ -23,7 +23,7 @@ export function buildJob(source: SourceId, input: JobInput): Job {
     source,
     externalId: input.externalId,
     title: input.title.trim(),
-    company: input.company.trim() || 'Não informado',
+    company: input.company.trim() || UNKNOWN_COMPANY,
     location: input.location.trim(),
     remote: input.remote,
     url: input.url.trim(),
